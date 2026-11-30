@@ -131,7 +131,7 @@ def _clr_matrix(
     MI = _finalize_matrix(MI)
     mu = MI.mean(1, keepdims=True)
     sig = MI.std(1, keepdims=True) + 1e-9
-    z = (MI - mu) / sig
+    z = np.maximum(0, (MI - mu) / sig)
     S = np.sqrt(z ** 2 + z.T ** 2)
     return _finalize_matrix(S)
 
